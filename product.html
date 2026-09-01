@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Scrapper de Reventa - eBay</title>
+  <link rel="stylesheet" href="product.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🛒</span>
+      <div>
+        <h1>Scrapper de Reventa</h1>
+        <p class="sub">Producto de eBay → tu web de Astro</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btnReload" class="btn btn-ghost">↻ Recargar datos</button>
+      <a href="#" id="openOptions" class="btn btn-ghost">⚙ Configuración</a>
+      <button id="btnExport" class="btn btn-primary">⬇ Exportar para Astro</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- COLUMNA IZQUIERDA: imágenes -->
+    <section class="col-left">
+      <div class="card">
+        <div class="card-header">
+          <h2>Imágenes <span class="badge" id="imgCount">0</span></h2>
+          <div class="header-actions">
+            <button id="btnSelectAll" class="link-btn">Seleccionar todas</button>
+            <button id="btnSelectNone" class="link-btn">Ninguna</button>
+          </div>
+        </div>
+        <div id="imageGrid" class="image-grid">
+          <p class="empty">Cargando imágenes…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLUMNA DERECHA: precio -->
+    <section class="col-right">
+      <div class="card">
+        <div class="card-header">
+          <h2>Precio y margen</h2>
+          <span class="badge" id="currencyBadge">—</span>
+        </div>
+        <div class="form-grid">
+          <label>
+            Precio en eBay
+            <input type="text" id="inputPrice" inputmode="decimal" placeholder="0">
+          </label>
+          <label>
+            Moneda
+            <select id="inputCurrency">
+              <option value="USD">USD</option>
+              <option value="COP">COP</option>
+              <option value="EUR">EUR</option>
+            </select>
+          </label>
+          <label>
+            TRM (COP por USD)
+            <div class="inline-group">
+              <input type="text" id="inputTrm" inputmode="decimal" placeholder="—">
+              <button id="btnTrm" class="btn btn-secondary btn-sm" title="Obtener TRM actual">⟳</button>
+            </div>
+          </label>
+          <label>
+            Comisión cambio de divisa (%)
+            <input type="text" id="inputFeeCambio" inputmode="decimal" value="3.5">
+          </label>
+          <label>
+            Comisiones eBay / importación (%)
+            <input type="text" id="inputFeeEbay" inputmode="decimal" value="10">
+          </label>
+          <label>
+            Envío (COP)
+            <input type="text" id="inputShipping" inputmode="decimal" value="100000">
+          </label>
+          <label>
+            Ganancia (%)
+            <input type="text" id="inputProfit" inputmode="decimal" value="40">
+          </label>
+          <label>
+            Precio final (COP)
+            <input type="text" id="inputFinal" readonly>
+          </label>
+        </div>
+        <div class="calc-breakdown" id="calcBreakdown"></div>
+        <p class="hint" id="currencyNote"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Título del producto</h2>
+        </div>
+        <input type="text" id="inputTitle" class="title-input" placeholder="Título…">
+        <p class="hint">Usado como nombre de la carpeta de exportación.</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN ANCHA: descripción -->
+    <section class="col-full">
+      <div class="card">
+        <div class="card-header">
+          <h2>Descripción para tu web</h2>
+          <div class="header-actions">
+            <button id="btnAI" class="btn btn-secondary">✨ Traducir y mejorar con IA</button>
+            <button id="btnFromOriginal" class="link-btn">Usar texto original</button>
+          </div>
+        </div>
+        <textarea id="inputDescription" rows="12" placeholder="La descripción traducida y mejorada aparecerá aquí…"></textarea>
+        <div id="aiStatus" class="status"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN ANCHA: características -->
+    <section class="col-full">
+      <div class="card">
+        <div class="card-header">
+          <h2>Características destacadas <span class="badge" id="featCount">0</span></h2>
+          <div class="header-actions">
+            <button id="btnFeatAll" class="link-btn">Todas</button>
+            <button id="btnFeatNone" class="link-btn">Ninguna</button>
+          </div>
+        </div>
+        <div id="featuresGrid" class="features-grid"></div>
+        <div class="add-feature">
+          <input type="text" id="inputNewFeature" placeholder="Añadir característica manual (p. ej. Pantalla táctil)">
+          <button id="btnAddFeature" class="btn btn-secondary">Añadir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPORT -->
+    <section class="col-full">
+      <div class="card export-card">
+        <div class="card-header"><h2>Exportación</h2></div>
+        <div id="exportInfo" class="export-info">
+          <p>Se guardará en <code id="exportPath">Descargas/…</code></p>
+          <ul>
+            <li><code>producto.json</code> — datos listos para tu sitio Astro</li>
+            <li><code>imagen_01.jpg</code>, <code>imagen_02.jpg</code>… — las imágenes seleccionadas</li>
+          </ul>
+        </div>
+        <div id="exportStatus" class="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="product.js"></script>
+</body>
+</html>

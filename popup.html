@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📸 eBay Image Downloader</h1>
+      <p class="subtitle">Descarga las imágenes del producto actual</p>
+    </header>
+
+    <div class="product-info">
+      <span id="productTitle" class="product-title">Cargando...</span>
+    </div>
+
+    <button id="openScrapperBtn" class="scrapper-btn">
+      🛒 Abrir Scrapper de reventa (web Astro)
+    </button>
+
+    <div class="options">
+      <div class="option-group">
+        <label class="option">
+          <input type="checkbox" id="highRes" checked>
+          <span>Alta resolución (1600px)</span>
+        </label>
+        <label class="option">
+          <input type="checkbox" id="mainOnly">
+          <span>Solo imagen principal</span>
+        </label>
+      </div>
+
+      <div class="option-group">
+        <label for="maxImages">Máximo de imágenes:</label>
+        <div class="input-group">
+          <input type="number" id="maxImages" min="1" max="20" value="10">
+          <span class="hint">(1-20)</span>
+        </div>
+        <label class="option-inline">
+          <input type="checkbox" id="useGlobalMax">
+          <span>Usar configuración global</span>
+        </label>
+      </div>
+
+      <div class="option-group">
+        <label class="option">
+          <input type="checkbox" id="useSaveAs">
+          <span>Elegir carpeta al descargar (Save As)</span>
+        </label>
+        <label for="folderName">Carpeta de destino:</label>
+        <input type="text" id="folderName" placeholder="(usa el título del producto)">
+        <span class="hint">Toma el valor de Configuración global; se crea en Descargas\&lt;carpeta&gt;</span>
+      </div>
+    </div>
+
+    <button id="downloadBtn" class="download-btn">
+      <span id="btnText">Descargar Imágenes</span>
+      <span id="btnSpinner" class="spinner" style="display:none;"></span>
+    </button>
+
+    <div id="status" class="status"></div>
+
+    <footer>
+      <a href="#" id="openOptions">Configuración global</a>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
